@@ -1,3 +1,6 @@
+> **This repository has moved.** lazykafka source code, releases and docs now live in
+> [dubel/lazykafka](https://github.com/dubel/lazykafka). This repo is archived.
+
 # lazykafka
 
 ```
