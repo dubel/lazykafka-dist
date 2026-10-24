@@ -19,6 +19,8 @@
 ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░
 ```
 
+[![Watch the lazykafka promo (1:21)](./promo-poster.png)](./lazykafka-promo.mp4)
+
 **Lazykafka** is a lightweight Terminal User Interface (TUI) designed to simplify the management and monitoring of Apache Kafka clusters. It provides an intuitive, keyboard-driven dashboard for visualizing broker status, inspecting topics, and tracking partition metadata without leaving the command line. The tool streamlines development workflows by allowing users to easily create or delete topics, produce test messages, and consume live data streams in real-time. Built for efficiency, Lazykafka offers a "relaxed" yet powerful alternative to complex CLI commands for developers and SREs.
 
 **tl;dr**
@@ -43,12 +45,14 @@ Easily connect to your cluster from the start. You can also add new brokers seam
 ![Add Broker Demo](./06_add_broker.gif)
 
 ## Navigating and Managing Topics
-Easily scroll through topics, use `/` to filter them dynamically, and instantly add or remove topics using the modal.
+Easily scroll through topics, use `/` to filter them dynamically, and add (`a`) or remove (`r`) topics using the modal. Removing a topic always asks for confirmation first, so a stray keypress can't wipe your data.
 
 ![Topics Demo](./01_topics.gif)
 
 ## Live Consumption & Clipboard Integration
-Select a topic and watch messages stream in live. Hit `c` to instantly copy the last consumed message directly to your system clipboard for easy sharing or analysis!
+Select a topic and watch messages stream in live. Press `t` to replay the topic from the beginning or switch back to new messages only. Hit `c` to instantly copy the last consumed message directly to your system clipboard for easy sharing or analysis!
+
+The consume view keeps the **last 2,000 messages** on screen, so replaying a large topic from the beginning stays fast and memory-friendly. Messages are shown exactly as stored, including any `[brackets]` in the payload.
 
 ![Consume Demo](./02_consume.gif)
 ![Copy Message Demo](./07_copy_message.gif)
@@ -65,7 +69,18 @@ Inspect broker configurations, verify consumer groups (and quickly delete idle o
 ![Broker Details Demo](./04_broker_details.gif)
 
 ## Internal Logs
-Press `F5` anytime to see application logs and check connection status and internal events.
+Press `F5` anytime to see application logs and check connection status and internal events. Message contents are never written to the log, only topic names and sizes, so logs are safe to attach to bug reports.
+
+If the broker stops responding, lazykafka waits for three failed health checks (about 15 seconds) before reporting the connection as lost, so short network hiccups won't end your session.
+
+## Where lazykafka keeps its files
+Everything lives in `~/.lazykafka/`:
+
+- `brokers.json`: your saved brokers
+- `settings.json`: app settings (splash screen, last file picker directory)
+- `lazykafka-DD-MM-YYYY.log`: today's log; older days are moved to `old/`
+
+Config files are written atomically and readable only by you (`0600`). If a config file ever gets corrupted, lazykafka moves it aside as `brokers.json.corrupt-<timestamp>` instead of overwriting it, so you can recover your brokers by hand.
 
 ![Logs Demo](./05_logs.gif)
 
